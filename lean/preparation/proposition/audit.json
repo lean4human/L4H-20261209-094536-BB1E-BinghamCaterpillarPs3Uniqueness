@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one permits (1) and all stars indexed by (m) for m ≥ 2. Internal parts of size one are allowed and the emptiness exclusions follow directly from admissible.",
+      "clause": "composition-domain",
+      "conclusion": "Once both size equations hold, the two polynomial hypotheses can be tested and the exhaustive implication applies at that common size.",
+      "definitions": "Parts l is Fin l → ℕ+. The two finite sums count the sizes of the compositions and admissible selects (1) or a nonempty composition whose endpoint parts are at least two.",
+      "dependencies": "Fin provides all ordered spine indices and the finite sum. Positive naturals ensure each part contributes at least its own spine vertex.",
+      "hypotheses": "The target separately imposes admissibility and sum equal to n for each input. This is the common-size domain used in the description of the phenomenon on p. 9.",
+      "nonvacuity": "The parts (5,4,3) and (4,5,3) satisfy the endpoint condition and each sums to 12, realizing this domain with two distinct compositions.",
+      "quantifiers": "All natural sizes n at least one, both spine lengths independently, and all positive indexed sequences of each length are universally quantified.",
+      "scope_and_credit": "Section 2.1 and Definition 2.1 supply this domain. Remark 3.11 uses a common size and its reported order-16 search motivates the unrestricted question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For l = 1 both endpoint tests refer to index zero. The part (1) satisfies the left disjunct and part (2) satisfies the right disjunct.",
+      "clause": "admissible-endpoints",
+      "conclusion": "The predicate gives exactly the two admissible shapes of Definition 2.1. The second shape automatically contributes at least two vertices.",
+      "definitions": "The left disjunct is length one with its sole part equal to one. The right disjunct is positive length with both endpoint parts at least two.",
+      "dependencies": "Fin indices are numbered from zero and the last one is characterized by i.val + 1 = l. The predicate uses the values of the positive-natural parts.",
+      "hypotheses": "Parts are already positive by type. Requiring 1 ≤ l in the second disjunct ensures that its endpoint condition applies to a nonempty sequence.",
+      "nonvacuity": "The 18-vertex witnesses have endpoint pairs (2,3) and (2,2). Both meet the right disjunct and their internal parts remain unrestricted positive naturals.",
+      "quantifiers": "For every input composition the predicate checks every spine index. Its endpoint test singles out the first and last indices of Fin l.",
+      "scope_and_credit": "Definition 2.1 in the paper includes the singleton and permits a single-part composition of size at least two. Both cases are represented in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a part is one it contributes no pendant leaves. With one spine index the consecutive-edge case contributes no edge.",
+      "clause": "spine-and-leaves",
+      "conclusion": "The resulting finite simple graph has just the spine path edges and each pendant edge prescribed by the paper's Definition 2.1.",
+      "definitions": "Dependent pairs (i,r) give a spine vertex at r = 0 and a i − 1 leaves at the positive slots. fromRel takes the symmetric, loopless closure of the two edge cases.",
+      "dependencies": "Mathlib SimpleGraph.fromRel makes the two oriented edge clauses into undirected, loopless adjacency on the finite dependent vertex type.",
+      "hypotheses": "Each part is positive, so slot zero exists. The consecutive-spine edge case requires two zero slots and the attached-leaf edge case requires the same spine index.",
+      "nonvacuity": "The block of size five in (5,4,3) has four pendant edges and its spine vertex also meets the next spine vertex, exhibiting both kinds of edge.",
+      "quantifiers": "For each admissible sequence and each spine index i there is a block of a i vertices, with a single distinguished spine vertex at slot zero.",
+      "scope_and_credit": "The spine-and-leaf graph is Definition 2.1 on p. 4. The choice of numeric vertex labels is a Lean encoding of the paper's v and w labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton has coloring polynomials 1 + q and 1 + q + q² for k = 2 and k = 3. Terms from two-color assignments also occur in the three-color sum.",
+      "clause": "ordinary-coloring-polynomial",
+      "conclusion": "The sum reproduces equation (2.1) in Polynomial ℂ, with the coefficient of degree d counting proper colorings of total label sum d.",
+      "definitions": "Fin k has labels 0 through k − 1. G.Coloring enforces unequal adjacent colors. Polynomial.X to the total label sum gives the ordinary weight monomial.",
+      "dependencies": "Mathlib supplies the finite coloring type, iterated finite sums, the complex coefficient ring and the formal indeterminate Polynomial.X.",
+      "hypotheses": "The caterpillar vertex type is finite and all available colors may be used or omitted. Properness is enforced separately at each graph edge.",
+      "nonvacuity": "A nonempty tree admits a coloring by alternating two colors along its edges, giving at least one counted term for either palette.",
+      "quantifiers": "The definition ranges over every proper coloring into Fin k and sums its color labels over every vertex. The target specializes k to 2 and 3.",
+      "scope_and_credit": "Definitions 2.4, 2.7 and 2.9 and equation (2.1) specify the ordinary specialization. The t refinement appears separately in equation (3.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isomorphic graphs have equal second polynomials by transporting colorings and thus cannot satisfy this inequality, including a singleton paired with itself.",
+      "clause": "unequal-second",
+      "conclusion": "When the second polynomials differ and the third polynomials agree, the target requires the pair to occur in the proposed list.",
+      "definitions": "These two polynomials are the sums of q to the color weights of all proper colorings with labels 0 and 1 on their respective graphs.",
+      "dependencies": "The inequality compares Polynomial ℂ values formed by ordinary and uses the same graph and palette encoding on both inputs.",
+      "hypotheses": "The target requires inequality of the entire second polynomials as its first polynomial hypothesis, in the order stated in Remark 3.11.",
+      "nonvacuity": "The base pair has unequal second specializations as reported on p. 8. The two 18-vertex witnesses give q⁸ + q¹⁰ and 2q⁹.",
+      "quantifiers": "For each pair of inputs within the domain, the implication tests ordinary specialization inequality with both palettes fixed at two.",
+      "scope_and_credit": "The direction of the comparison comes from the display in Remark 3.11 on p. 8 and the common-size formulation on p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Colorings using only two colors still contribute to the third polynomial. At q = 1 the total number of three-colorings fixes the size of a nonempty tree.",
+      "clause": "equal-third",
+      "conclusion": "With both polynomial comparisons in force, the target asks for membership in the listed pairs up to graph isomorphism and pair exchange.",
+      "definitions": "Equality means every coefficient agrees in the two polynomials formed from proper colorings with palette {0,1,2}, using the sum of vertex colors as weight.",
+      "dependencies": "The equality is in Mathlib Polynomial ℂ and is formed from the count of all proper colorings in the precise three-element palette.",
+      "hypotheses": "The antecedent is equality as polynomials over ℂ. The frozen manuscript states polynomial equality directly and the Lean equality expresses it.",
+      "nonvacuity": "Example 3.10 displays the common third polynomial of the base pair. The pinned refutation and independent finite enumeration each find equality for the 18-vertex pair.",
+      "quantifiers": "For each pair in the common-size domain that passes the second-polynomial inequality, the next hypothesis compares their ordinary specializations at k = 3.",
+      "scope_and_credit": "The authors' Example 3.10 and Remark 3.11 use the ordinary third specialization here. The example separately computes refined third specializations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base pair has size 12. The first positive parameter j = 1 gives size 14, and the displayed second positive parameter j = 2 gives size 16.",
+      "clause": "listed-family",
+      "conclusion": "The definitions supply exactly the four patterns used by the base disjunct and the positive-parameter disjunct of listed.",
+      "definitions": "baseA and baseB are the literal three-part vectors (5,4,3) and (4,5,3). alpha j and beta j place the same two copies of j between the first and fourth parts as specified.",
+      "dependencies": "Fin vector notation defines the base compositions and branches on the five Fin indices define both positive-natural family vectors.",
+      "hypotheses": "Each displayed composition has admissible endpoints and the totals of the members of each candidate pair agree. The two family totals are both 12 + 2j.",
+      "nonvacuity": "The displayed pairs are actual caterpillars. The independent, pinned family theorem establishes the two required comparisons for each positive j.",
+      "quantifiers": "One positive integer j is shared by the two family members. The parameter runs through all positive values and the base pair is independent of it.",
+      "scope_and_credit": "Remark 3.11 gives the base and parameterized pairs. The paper reports bounded family checks, and the separate TrureTuring family theorem proves the all-j identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The match includes reversal of either spine through graph isomorphism and gives both pair orders equal status. The permitted choices include the base and j = 1.",
+      "clause": "unordered-exhaustion",
+      "conclusion": "Every collision must match the base pair or a positive-j pair up to graph isomorphism and exchange. This is the positive assertion asked by the second question.",
+      "definitions": "pairIso gives the two possible matchings by graph isomorphisms. listed combines the base match and the existential family match by disjunction.",
+      "dependencies": "Mathlib graph isomorphisms give the equality-of-classes relation and Nonempty expresses existence of each matching isomorphism.",
+      "hypotheses": "Admissibility, the two common-size equations, the second-polynomial inequality and third-polynomial equality all precede listed as implications.",
+      "nonvacuity": "The base pair triggers the implication. The 18-vertex witnesses trigger it too, while the first witness has eight nonleaves and every listed member has three or five.",
+      "quantifiers": "The assertion covers every collision pair at every positive size. Within the conclusion there is a base case or one witness j : ℕ+ for the family case.",
+      "scope_and_credit": "Bingham and coauthors asked this exhaustive implication on p. 9. TrureTuring's later refutation negates the implication over its complete domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46bca98b7b27ccdcc149d7b523e4add2bf461d5d28aa71c4fff071a3a0da8800",
+  "repository": "lean4human/L4H-20261209-094536-BB1E-BinghamCaterpillarPs3Uniqueness",
+  "reviewer_operation": "site-review-uBOAnzY-Uj7TU7nIozIPgqIlxZfplaTkFaG789xZBXI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the entire second question in Remark 3.11. Its clauses account for all positive common sizes and admissible compositions, the spine graph, the ordinary coloring-weight polynomial, each of the two comparisons, both parts of the proposed list, and the direction and unordered interpretation of the exhaustive implication. The shared size appears in the paper's description of the phenomenon and also follows from evaluating the equal third polynomials at q = 1, since a nonempty tree on n vertices has 3·2^(n−1) proper three-colorings. Reversal preserves graph isomorphism. In the length-at-least-two case each spine vertex has degree at least two and the nonleaf induced path determines the composition up to reversal, as in Lemma 2.2 for the sizes of the listed graphs. The base pair is the first item of the original list and the other displayed items are j = 1 and j = 2. The preceding 'And if so' follows the all-j question, which has a separate Lean4Human entry and is proved in the pinned upstream family theorem. The exhaustive direction is therefore recorded as its own proposition, with the paper's authors credited for the question and TrureTuring credited for the later formal disproof.",
+  "source_digest": "ccedd6c384bb933ab52eeaedeaff596ec069e5ac444441ce08121ac8fdc1f684",
+  "target_id": "proposition"
+}
