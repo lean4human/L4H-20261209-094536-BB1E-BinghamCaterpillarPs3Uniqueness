@@ -24,6 +24,30 @@
           "value": "问题考察普通第三主特化会丢失第二主特化所保留的哪些区别，检验列出的毛毛虫树对是否穷尽这种现象。"
         }
       },
+      "review": {
+        "boundary_cases": "The admissible domain includes the singleton (1), length-one stars and internal parts equal to one. The empty composition is excluded. The positive-j family includes j = 1, and the base pair appears in a separate disjunct.",
+        "correspondence": {
+          "conclusion": "For every such collision pair, the target requires the unordered pair of graph-isomorphism classes to equal the base pair or the pair for one common positive parameter j.",
+          "correspondence": "The dependent vertex pairs enumerate every spine vertex and its leaves. The formal coloring sum assigns each proper coloring its weight monomial in Polynomial ℂ. Both matchings of the two isomorphism classes are expressed in pairIso.",
+          "definitions": "Section 2.1 and Definition 2.1 give positive compositions and the spine-and-leaf graph. Definitions 2.4, 2.7 and 2.9 and equation (2.1) give all proper finite-palette colorings and their ordinary weight polynomial.",
+          "hypotheses": "The two graphs are built from admissible compositions of a common positive size. Their second ordinary principal specializations differ as polynomials and their third ordinary principal specializations agree as polynomials.",
+          "reviewer": "site-review-uBOAnzY-Uj7TU7nIozIPgqIlxZfplaTkFaG789xZBXI",
+          "scope": "The computation through size 16 motivates the unbounded second question. The preceding all-j family identity is a separate question in the remark with a separate pinned theorem. The second-question disproof exhibits one pair outside the complete list.",
+          "source_statement": "The second question in Remark 3.11, printed and PDF p. 9 of arXiv:2610.31785v1, asks whether the three observed pairs extend to an exhaustive list consisting of the base pair and the whole positive-j family."
+        },
+        "dependencies": "Target.lean uses Mathlib positive naturals, finite dependent types, simple graphs and colorings, finite sums and complex polynomials. The proof wrapper uses the pinned TrureTuring refutation. The target statement stands directly in the Mathlib vocabulary.",
+        "domains": "A spine is indexed by Fin l with positive natural part sizes. Each graph is finite of common total order n ≥ 1. The family parameter ranges over positive naturals and both comparisons take place in Polynomial ℂ.",
+        "evidence": {
+          "audit_sha256": "dd59cb8d8e10724e83258326b7af09313d890a01ac0622c18adb006bbd06e23d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46bca98b7b27ccdcc149d7b523e4add2bf461d5d28aa71c4fff071a3a0da8800"
+        },
+        "nonvacuity": "The paper's base pair satisfies both polynomial hypotheses at order 12. The pinned witness pair also satisfies them at order 18 and its first graph has eight spine vertices of degree at least two, which excludes all listed members.",
+        "preparer": "site-publication-52fae67db801487d6c20555779eeb4b9421e58d7",
+        "reviewer": "site-review-uBOAnzY-Uj7TU7nIozIPgqIlxZfplaTkFaG789xZBXI",
+        "source_sha256": "ccedd6c384bb933ab52eeaedeaff596ec069e5ac444441ce08121ac8fdc1f684",
+        "target_digest": "f5ad716add574e6aac0a08aa8b4af2b57f0c9d395d0814bf7bd12045f6a144af"
+      },
       "source": {
         "authors": [
           "Aram Bingham",
@@ -39,7 +63,7 @@
         "revision": "52fae67db801487d6c20555779eeb4b9421e58d7",
         "sha256": "ccedd6c384bb933ab52eeaedeaff596ec069e5ac444441ce08121ac8fdc1f684"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5ad716add574e6aac0a08aa8b4af2b57f0c9d395d0814bf7bd12045f6a144af"
     }
   }
