@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094536-BB1E-BinghamCaterpillarPs3Uniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge1$ and let $\\alpha,\\beta$ be admissible compositions of $n$. Suppose their ordinary second principal specializations differ and their ordinary third principal specializations agree as polynomials.\n\n$$\nP_2(\\alpha)\\ne P_2(\\beta)\n\\qquad\\text{and}\\qquad\nP_3(\\alpha)=P_3(\\beta).\n$$\n\nWriting $[C]$ for the graph-isomorphism class of $C$, must the unordered pair $\\{[C_\\alpha],[C_\\beta]\\}$ be one of the following?\n\n$$\n\\{[C_{(5,4,3)}],[C_{(4,5,3)}]\\}\n\\quad\\text{or}\\quad\n\\{[C_{(5,j,j,4,3)}],[C_{(4,j,j,5,3)}]\\}\n\\quad\\text{for some }j\\in\\mathbb Z_{>0}\\,?\n$$",
+          "title": "Do the listed pairs exhaust the caterpillar collisions in principal specialization? (Bingham et al., Remark 3.11)",
+          "value": "The question asks how far the third ordinary specialization can lose distinctions that the second specialization detects, by testing whether every such caterpillar pair belongs to the explicit list."
+        },
+        "zh": {
+          "statement": "任取整数 $n\\ge1$，设 $\\alpha,\\beta$ 是 $n$ 的两个容许有序分拆。假设它们的普通第二主特化不同，而普通第三主特化作为多项式相同。\n\n$$\nP_2(\\alpha)\\ne P_2(\\beta)\n\\qquad\\text{且}\\qquad\nP_3(\\alpha)=P_3(\\beta).\n$$\n\n记 $[C]$ 为图 $C$ 的同构类。无序对 $\\{[C_\\alpha],[C_\\beta]\\}$ 是否必为下列两种形式之一？\n\n$$\n\\{[C_{(5,4,3)}],[C_{(4,5,3)}]\\}\n\\quad\\text{或}\\quad\n\\{[C_{(5,j,j,4,3)}],[C_{(4,j,j,5,3)}]\\}\n$$\n\n第二种形式中，$j$ 为某个正整数。",
+          "title": "毛毛虫树主特化的穷尽性问题（Bingham 等，注 3.11 第二问）",
+          "value": "问题考察普通第三主特化会丢失第二主特化所保留的哪些区别，检验列出的毛毛虫树对是否穷尽这种现象。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aram Bingham",
+          "Kyle Celano",
+          "Patricia Commins",
+          "Rosa Orellana",
+          "Jianping Pan",
+          "Mary Claire Simone"
+        ],
+        "locator": "arXiv:2610.31785v1, §3.2, Remark 3.11, second question (printed and PDF p. 9). The phenomenon and the base pair appear on pp. 8–9. See Definitions 2.1, 2.4, 2.7 and 2.9 and equation (2.1), pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "Bingham, Celano, Commins, Orellana, Pan and Simone observed the phenomenon for the base pair and reported the exhaustive search through size 16 and checks of the family for positive j through 7 in Remark 3.11.",
+        "revision": "52fae67db801487d6c20555779eeb4b9421e58d7",
+        "sha256": "ccedd6c384bb933ab52eeaedeaff596ec069e5ac444441ce08121ac8fdc1f684"
+      },
+      "state": "preparing",
+      "target_digest": "f5ad716add574e6aac0a08aa8b4af2b57f0c9d395d0814bf7bd12045f6a144af"
+    }
+  }
 }
