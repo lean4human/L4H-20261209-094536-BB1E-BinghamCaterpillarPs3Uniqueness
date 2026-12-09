@@ -1,0 +1,122 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An admissible composition $\\alpha=(\\alpha_1,\\ldots,\\alpha_\\ell)$ has $\\ell\\ge1$ positive integer parts summing to $n$.",
+      "id": "composition-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ la lb : ℕ, ∀ a : Parts la, ∀ b : Parts lb,\n    admissible a → admissible b →\n    (∑ i, (a i).val) = n → (∑ i, (b i).val) = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $(1)$ or has $\\alpha_1,\\alpha_\\ell\\ge2$.",
+      "id": "admissible-endpoints",
+      "lean_fragment": "def BinghamUniqueness.admissible {l : ℕ} (a : BinghamUniqueness.Parts l) : Prop :=\n  (l = 1 ∧ ∀ i, a i = 1) ∨\n    (1 ≤ l ∧ ∀ i : Fin l, i.val = 0 ∨ i.val + 1 = l → 2 ≤ (a i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The caterpillar $C_\\alpha$ has a spine path on $\\ell$ vertices. Its $i$th spine vertex has $\\alpha_i-1$ attached leaves.",
+      "id": "spine-and-leaves",
+      "lean_fragment": "abbrev BinghamUniqueness.Vertex {l : ℕ} (a : BinghamUniqueness.Parts l) :=\n  (i : Fin l) × Fin (a i).val\n\ndef BinghamUniqueness.edgeRel {l : ℕ} (a : BinghamUniqueness.Parts l)\n    (u v : BinghamUniqueness.Vertex a) : Prop :=\n  (u.1 = v.1 ∧ u.2.val = 0 ∧ v.2.val ≠ 0) ∨\n  (u.2.val = 0 ∧ v.2.val = 0 ∧ u.1.val + 1 = v.1.val)\n\n/-- The undirected graph in Definition 2.1. -/\ndef BinghamUniqueness.caterpillar {l : ℕ} (a : BinghamUniqueness.Parts l) :\n    SimpleGraph (BinghamUniqueness.Vertex a) :=\n  SimpleGraph.fromRel (BinghamUniqueness.edgeRel a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_k(\\alpha)=\\operatorname{ps}_k(X_{C_\\alpha})(q)\n=\\sum_{\\substack{\\kappa:V(C_\\alpha)\\to\\{0,\\ldots,k-1\\}\\\\\\kappa\\ \\mathrm{proper}}}\nq^{\\sum_{v\\in V(C_\\alpha)}\\kappa(v)}\n\\in\\mathbb C[q].\n$$\n\nA coloring is proper when adjacent vertices receive different colors.",
+      "id": "ordinary-coloring-polynomial",
+      "lean_fragment": "noncomputable def BinghamUniqueness.ordinary {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : ℕ) : Polynomial ℂ :=\n  ∑ c : G.Coloring (Fin k), Polynomial.X ^ (∑ v : V, (c v).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_2(\\alpha)\\ne P_2(\\beta)",
+      "id": "unequal-second",
+      "lean_fragment": "    ordinary (caterpillar a) 2 ≠ ordinary (caterpillar b) 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_3(\\alpha)=P_3(\\beta).",
+      "id": "equal-third",
+      "lean_fragment": "    ordinary (caterpillar a) 3 = ordinary (caterpillar b) 3 → listed a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\{[C_{(5,4,3)}],[C_{(4,5,3)}]\\}\n\\quad\\text{or}\\quad\n\\{[C_{(5,j,j,4,3)}],[C_{(4,j,j,5,3)}]\\}\n\\quad\\text{for some }j\\in\\mathbb Z_{>0}\\,?",
+      "id": "listed-family",
+      "lean_fragment": "def BinghamUniqueness.alpha (j : ℕ+) : BinghamUniqueness.Parts 5 :=\n  fun i => if i.val = 0 then 5 else if i.val = 1 then j else\n    if i.val = 2 then j else if i.val = 3 then 4 else 3\n\ndef BinghamUniqueness.beta (j : ℕ+) : BinghamUniqueness.Parts 5 :=\n  fun i => if i.val = 0 then 4 else if i.val = 1 then j else\n    if i.val = 2 then j else if i.val = 3 then 5 else 3\n\ndef BinghamUniqueness.baseA : BinghamUniqueness.Parts 3 := ![5, 4, 3]\ndef BinghamUniqueness.baseB : BinghamUniqueness.Parts 3 := ![4, 5, 3]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $[C]$ for the graph-isomorphism class of $C$, must the unordered pair $\\{[C_\\alpha],[C_\\beta]\\}$ be one of the following?\n\n$$\n\\{[C_{(5,4,3)}],[C_{(4,5,3)}]\\}\n\\quad\\text{or}\\quad\n\\{[C_{(5,j,j,4,3)}],[C_{(4,j,j,5,3)}]\\}\n\\quad\\text{for some }j\\in\\mathbb Z_{>0}\\,?",
+      "id": "unordered-exhaustion",
+      "lean_fragment": "def BinghamUniqueness.pairIso {la lb lc ld : ℕ}\n    (a : BinghamUniqueness.Parts la) (b : BinghamUniqueness.Parts lb)\n    (c : BinghamUniqueness.Parts lc) (d : BinghamUniqueness.Parts ld) : Prop :=\n  (Nonempty (BinghamUniqueness.caterpillar a ≃g BinghamUniqueness.caterpillar c) ∧\n    Nonempty (BinghamUniqueness.caterpillar b ≃g BinghamUniqueness.caterpillar d)) ∨\n  (Nonempty (BinghamUniqueness.caterpillar a ≃g BinghamUniqueness.caterpillar d) ∧\n    Nonempty (BinghamUniqueness.caterpillar b ≃g BinghamUniqueness.caterpillar c))\n\ndef BinghamUniqueness.listed {la lb : ℕ}\n    (a : BinghamUniqueness.Parts la) (b : BinghamUniqueness.Parts lb) : Prop :=\n  BinghamUniqueness.pairIso a b BinghamUniqueness.baseA BinghamUniqueness.baseB ∨\n    ∃ j : ℕ+, BinghamUniqueness.pairIso a b (BinghamUniqueness.alpha j) (BinghamUniqueness.beta j)\n\nopen BinghamUniqueness\n\n/-- Bingham et al., Remark 3.11, second question, over every positive total size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ la lb : ℕ, ∀ a : Parts la, ∀ b : Parts lb,\n    admissible a → admissible b →\n    (∑ i, (a i).val) = n → (∑ i, (b i).val) = n →\n    ordinary (caterpillar a) 2 ≠ ordinary (caterpillar b) 2 →\n    ordinary (caterpillar a) 3 = ordinary (caterpillar b) 3 → listed a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52fae67db801487d6c20555779eeb4b9421e58d7",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exhaustion question as an implication for every pair of admissible caterpillars of common order, with membership in the listed pairs taken up to graph isomorphism and exchange.",
+      "credit": "Aram Bingham, Kyle Celano, Patricia Commins, Rosa Orellana, Jianping Pan and Mary Claire Simone posed the second question in arXiv:2610.31785v1. The later formal refutation is the pinned TrureTuring theorem BinghamCaterpillarUniquenessRefutation.result.",
+      "motivation": "Remark 3.11 observes that the ordinary third specialization can miss a distinction visible to the second. The authors report three pairs through order 16 and tests of the displayed family through j = 7.",
+      "statement": "Let $n\\ge1$ and let $\\alpha,\\beta$ be admissible compositions of $n$. Suppose their ordinary second principal specializations differ and their ordinary third principal specializations agree as polynomials.\n\n$$\nP_2(\\alpha)\\ne P_2(\\beta)\n\\qquad\\text{and}\\qquad\nP_3(\\alpha)=P_3(\\beta).\n$$\n\nWriting $[C]$ for the graph-isomorphism class of $C$, must the unordered pair $\\{[C_\\alpha],[C_\\beta]\\}$ be one of the following?\n\n$$\n\\{[C_{(5,4,3)}],[C_{(4,5,3)}]\\}\n\\quad\\text{or}\\quad\n\\{[C_{(5,j,j,4,3)}],[C_{(4,j,j,5,3)}]\\}\n\\quad\\text{for some }j\\in\\mathbb Z_{>0}\\,?\n$$",
+      "title": "Do the listed pairs exhaust the caterpillar collisions in principal specialization? (Bingham et al., Remark 3.11)"
+    },
+    "zh": {
+      "contribution": "冻结目标对任意同阶的两棵合格毛毛虫树陈述穷尽性蕴含，并按图同构及交换两棵树判定是否属于所列树对。",
+      "credit": "Aram Bingham、Kyle Celano、Patricia Commins、Rosa Orellana、Jianping Pan 和 Mary Claire Simone 在 arXiv:2610.31785v1 提出此问。后续的形式化否证由固定版本的 TrureTuring 声明给出。",
+      "motivation": "注 3.11 发现普通第三主特化可能丢失第二主特化保留的区别。论文报告了至多 16 个顶点的三对实例，以及正整数 j 取到 7 的族内检验。",
+      "statement": "任取整数 $n\\ge1$，设 $\\alpha,\\beta$ 是 $n$ 的两个容许有序分拆。假设它们的普通第二主特化不同，而普通第三主特化作为多项式相同。\n\n$$\nP_2(\\alpha)\\ne P_2(\\beta)\n\\qquad\\text{且}\\qquad\nP_3(\\alpha)=P_3(\\beta).\n$$\n\n记 $[C]$ 为图 $C$ 的同构类。无序对 $\\{[C_\\alpha],[C_\\beta]\\}$ 是否必为下列两种形式之一？\n\n$$\n\\{[C_{(5,4,3)}],[C_{(4,5,3)}]\\}\n\\quad\\text{或}\\quad\n\\{[C_{(5,j,j,4,3)}],[C_{(4,j,j,5,3)}]\\}\n$$\n\n第二种形式中，$j$ 为某个正整数。",
+      "title": "毛毛虫树主特化的穷尽性问题（Bingham 等，注 3.11 第二问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094536-BB1E-BinghamCaterpillarPs3Uniqueness",
+  "review_scope": {
+    "boundary_cases": "The admissible domain includes the singleton (1), length-one stars and internal parts equal to one. The empty composition is excluded. The positive-j family includes j = 1, and the base pair appears in a separate disjunct.",
+    "correspondence": {
+      "conclusion": "For every such collision pair, the target requires the unordered pair of graph-isomorphism classes to equal the base pair or the pair for one common positive parameter j.",
+      "correspondence": "The dependent vertex pairs enumerate every spine vertex and its leaves. The formal coloring sum assigns each proper coloring its weight monomial in Polynomial ℂ. Both matchings of the two isomorphism classes are expressed in pairIso.",
+      "definitions": "Section 2.1 and Definition 2.1 give positive compositions and the spine-and-leaf graph. Definitions 2.4, 2.7 and 2.9 and equation (2.1) give all proper finite-palette colorings and their ordinary weight polynomial.",
+      "hypotheses": "The two graphs are built from admissible compositions of a common positive size. Their second ordinary principal specializations differ as polynomials and their third ordinary principal specializations agree as polynomials.",
+      "reviewer": "site-review-uBOAnzY-Uj7TU7nIozIPgqIlxZfplaTkFaG789xZBXI",
+      "scope": "The computation through size 16 motivates the unbounded second question. The preceding all-j family identity is a separate question in the remark with a separate pinned theorem. The second-question disproof exhibits one pair outside the complete list.",
+      "source_statement": "The second question in Remark 3.11, printed and PDF p. 9 of arXiv:2610.31785v1, asks whether the three observed pairs extend to an exhaustive list consisting of the base pair and the whole positive-j family."
+    },
+    "dependencies": "Target.lean uses Mathlib positive naturals, finite dependent types, simple graphs and colorings, finite sums and complex polynomials. The proof wrapper uses the pinned TrureTuring refutation. The target statement stands directly in the Mathlib vocabulary.",
+    "domains": "A spine is indexed by Fin l with positive natural part sizes. Each graph is finite of common total order n ≥ 1. The family parameter ranges over positive naturals and both comparisons take place in Polynomial ℂ.",
+    "nonvacuity": "The paper's base pair satisfies both polynomial hypotheses at order 12. The pinned witness pair also satisfies them at order 18 and its first graph has eight spine vertices of degree at least two, which excludes all listed members.",
+    "preparer": "site-publication-52fae67db801487d6c20555779eeb4b9421e58d7",
+    "reviewer": "site-review-uBOAnzY-Uj7TU7nIozIPgqIlxZfplaTkFaG789xZBXI",
+    "source_sha256": "ccedd6c384bb933ab52eeaedeaff596ec069e5ac444441ce08121ac8fdc1f684",
+    "target_digest": "f5ad716add574e6aac0a08aa8b4af2b57f0c9d395d0814bf7bd12045f6a144af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aram Bingham",
+      "Kyle Celano",
+      "Patricia Commins",
+      "Rosa Orellana",
+      "Jianping Pan",
+      "Mary Claire Simone"
+    ],
+    "locator": "arXiv:2610.31785v1, §3.2, Remark 3.11, second question (printed and PDF p. 9). The phenomenon and the base pair appear on pp. 8–9. See Definitions 2.1, 2.4, 2.7 and 2.9 and equation (2.1), pp. 4–5.",
+    "path": "README.md",
+    "prior_credit": "Bingham, Celano, Commins, Orellana, Pan and Simone observed the phenomenon for the base pair and reported the exhaustive search through size 16 and checks of the family for positive j through 7 in Remark 3.11.",
+    "revision": "52fae67db801487d6c20555779eeb4b9421e58d7",
+    "sha256": "ccedd6c384bb933ab52eeaedeaff596ec069e5ac444441ce08121ac8fdc1f684"
+  },
+  "source_digest": "ccedd6c384bb933ab52eeaedeaff596ec069e5ac444441ce08121ac8fdc1f684",
+  "sources": {
+    "README.md": {
+      "sha256": "ccedd6c384bb933ab52eeaedeaff596ec069e5ac444441ce08121ac8fdc1f684"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Basic.Complex.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Fintype.Sigma\nimport Mathlib.Data.PNat.Basic\n\nopen scoped BigOperators\n\n/-- A finite sequence of positive parts indexed by the spine. -/\nabbrev BinghamUniqueness.Parts (l : ℕ) := Fin l → ℕ+\n\n/-- Slot zero is the spine vertex. Each other slot is an attached leaf. -/\nabbrev BinghamUniqueness.Vertex {l : ℕ} (a : BinghamUniqueness.Parts l) :=\n  (i : Fin l) × Fin (a i).val\n\ndef BinghamUniqueness.edgeRel {l : ℕ} (a : BinghamUniqueness.Parts l)\n    (u v : BinghamUniqueness.Vertex a) : Prop :=\n  (u.1 = v.1 ∧ u.2.val = 0 ∧ v.2.val ≠ 0) ∨\n  (u.2.val = 0 ∧ v.2.val = 0 ∧ u.1.val + 1 = v.1.val)\n\n/-- The undirected graph in Definition 2.1. -/\ndef BinghamUniqueness.caterpillar {l : ℕ} (a : BinghamUniqueness.Parts l) :\n    SimpleGraph (BinghamUniqueness.Vertex a) :=\n  SimpleGraph.fromRel (BinghamUniqueness.edgeRel a)\n\n/-- The singleton (1), or a nonempty composition with both endpoints at least two. -/\ndef BinghamUniqueness.admissible {l : ℕ} (a : BinghamUniqueness.Parts l) : Prop :=\n  (l = 1 ∧ ∀ i, a i = 1) ∨\n    (1 ≤ l ∧ ∀ i : Fin l, i.val = 0 ∨ i.val + 1 = l → 2 ≤ (a i).val)\n\n/-- The ordinary principal specialization from equation (2.1). -/\nnoncomputable def BinghamUniqueness.ordinary {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : ℕ) : Polynomial ℂ :=\n  ∑ c : G.Coloring (Fin k), Polynomial.X ^ (∑ v : V, (c v).val)\n\ndef BinghamUniqueness.alpha (j : ℕ+) : BinghamUniqueness.Parts 5 :=\n  fun i => if i.val = 0 then 5 else if i.val = 1 then j else\n    if i.val = 2 then j else if i.val = 3 then 4 else 3\n\ndef BinghamUniqueness.beta (j : ℕ+) : BinghamUniqueness.Parts 5 :=\n  fun i => if i.val = 0 then 4 else if i.val = 1 then j else\n    if i.val = 2 then j else if i.val = 3 then 5 else 3\n\ndef BinghamUniqueness.baseA : BinghamUniqueness.Parts 3 := ![5, 4, 3]\ndef BinghamUniqueness.baseB : BinghamUniqueness.Parts 3 := ![4, 5, 3]\n\n/-- Isomorphism of the two caterpillar pairs, allowing the members to be exchanged. -/\ndef BinghamUniqueness.pairIso {la lb lc ld : ℕ}\n    (a : BinghamUniqueness.Parts la) (b : BinghamUniqueness.Parts lb)\n    (c : BinghamUniqueness.Parts lc) (d : BinghamUniqueness.Parts ld) : Prop :=\n  (Nonempty (BinghamUniqueness.caterpillar a ≃g BinghamUniqueness.caterpillar c) ∧\n    Nonempty (BinghamUniqueness.caterpillar b ≃g BinghamUniqueness.caterpillar d)) ∨\n  (Nonempty (BinghamUniqueness.caterpillar a ≃g BinghamUniqueness.caterpillar d) ∧\n    Nonempty (BinghamUniqueness.caterpillar b ≃g BinghamUniqueness.caterpillar c))\n\ndef BinghamUniqueness.listed {la lb : ℕ}\n    (a : BinghamUniqueness.Parts la) (b : BinghamUniqueness.Parts lb) : Prop :=\n  BinghamUniqueness.pairIso a b BinghamUniqueness.baseA BinghamUniqueness.baseB ∨\n    ∃ j : ℕ+, BinghamUniqueness.pairIso a b (BinghamUniqueness.alpha j) (BinghamUniqueness.beta j)\n\nopen BinghamUniqueness\n\n/-- Bingham et al., Remark 3.11, second question, over every positive total size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ la lb : ℕ, ∀ a : Parts la, ∀ b : Parts lb,\n    admissible a → admissible b →\n    (∑ i, (a i).val) = n → (∑ i, (b i).val) = n →\n    ordinary (caterpillar a) 2 ≠ ordinary (caterpillar b) 2 →\n    ordinary (caterpillar a) 3 = ordinary (caterpillar b) 3 → listed a b\n",
+    "state": "preparing",
+    "target_digest": "f5ad716add574e6aac0a08aa8b4af2b57f0c9d395d0814bf7bd12045f6a144af"
+  },
+  "target_id": "proposition"
+}
